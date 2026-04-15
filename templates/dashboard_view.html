@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Analitik - HR Analytics{% endblock %}
+{% block page_title %}Dashboard Analitik Attrition{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h2><i class="fas fa-chart-bar text-muted"></i> Interaksi Data Studio (Looker)</h2>
+            <p>Gunakan filter dan dimensi yang tersedia untuk mengeksplorasi tren keluarnya karyawan historis.</p>
+        </div>
+        <a href="https://datastudio.google.com/embed/reporting/7278adb0-af7a-4731-913a-31cb99b1a746/page/DsCvF" target="_blank" class="btn btn-outline">
+            <i class="fas fa-external-link-alt"></i> Buka Layar Penuh
+        </a>
+    </div>
+    
+    <iframe class="dashboard-iframe" src="https://datastudio.google.com/embed/reporting/7278adb0-af7a-4731-913a-31cb99b1a746/page/DsCvF" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+</div>
+{% endblock %}

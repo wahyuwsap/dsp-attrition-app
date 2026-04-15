@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Ringkasan Eksekutif - HR Analytics{% endblock %}
+{% block page_title %}Ringkasan Eksekutif Studi Kasus Attrition{% endblock %}
+
+{% block content %}
+<div class="grid-3 mb-20">
+    <div class="info-box">
+        <div class="info-box-icon danger"><i class="fas fa-arrow-trend-up"></i></div>
+        <div class="info-box-content">
+            <h3>> 10%</h3>
+            <p>Tingkat Attrition (Kritis)</p>
+        </div>
+    </div>
+    
+    <div class="info-box">
+        <div class="info-box-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="info-box-content">
+            <h3>Terganggu</h3>
+            <p>Status Operasional & Efisiensi</p>
+        </div>
+    </div>
+    
+    <div class="info-box">
+        <div class="info-box-icon primary"><i class="fas fa-cogs"></i></div>
+        <div class="info-box-content">
+            <h3>Retensi Data-Driven</h3>
+            <p>Fokus Solusi Manajemen</p>
+        </div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <!-- Kolom Latar Belakang -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-file-alt text-muted"></i> Latar Belakang Masalah</h2>
+        </div>
+        <div class="text-content text-muted">
+            <p><strong>Perusahaan Jaya Jaya Maju</strong> saat ini sedang menghadapi persoalan struktural berupa <span class="text-danger">tingginya tingkat pengunduran diri karyawan (attrition rate) yang melampaui 10%.</span> Angka pergantian yang tinggi ini telah secara nyata mendisrupsi operasional sehari-hari dan menurunkan tingkat efisiensi alur kerja tim.</p>
+            
+            <p>Banyaknya karyawan (termasuk talenta kunci) yang keluar memicu rentetan dampak negatif, di antaranya adalah:</p>
+            <ul style="margin-left: 20px; margin-bottom: 15px;">
+                <li>Meningkatnya biaya rekrutmen dan <i>onboarding</i> untuk menemukan pengganti.</li>
+                <li>Penurunan produktivitas karena kurva pembelajaran (<i>learning curve</i>) karyawan baru.</li>
+                <li>Hilangnya <i>institutional knowledge</i> yang berharga.</li>
+            </ul>
+            
+            <p>Oleh karena itu, departemen HR dikomando untuk bertransformasi dari pendekatan reaktif menjadi proaktif berbasis data, dengan mengimplementasikan analitik cerdas demi mendeteksi akar masalah dan merumuskan strategi pencegahan retensi yang efektif.</p>
+        </div>
+    </div>
+
+    <!-- Kolom Solusi & Model AI -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-project-diagram text-muted"></i> Arsitektur Solusi & Model Prediksi</h2>
+            <p>Platform ini memadukan visualisasi BI dengan Machine Learning.</p>
+        </div>
+        
+        <div class="mb-20">
+            <h4 style="margin-bottom: 10px; font-size: 14px;">1. Dashboard Analitik Data (Business Intelligence)</h4>
+            <p class="text-muted" style="margin-bottom: 15px;">Dashboard Looker Studio yang mendedahkan karakteristik demografis, tren, serta metrik kinerja dari populasi karyawan perusahaan. Digunakan untuk menarik <i>insight</i> skala makro terkait sumber ketidakpuasan karyawan.</p>
+        </div>
+
+        <div>
+            <h4 style="margin-bottom: 10px; font-size: 14px;">2. Mesin Prediksi AI (Random Forest)</h4>
+            <p class="text-muted" style="margin-bottom: 10px;">Model <i>Machine Learning</i> dibangun untuk menganalisis risiko pergantian individu dengan mengevaluasi <strong>7 Fitur Utama (Key Features)</strong>. Indikator yang dievaluasi meliputi:</p>
+            
+            <ul class="feature-list">
+                <li><i class="fas fa-id-badge"></i> Umur Karyawan (Age)</li>
+                <li><i class="fas fa-wallet"></i> Pendapatan Bulanan (Monthly Income)</li>
+                <li><i class="fas fa-business-time"></i> Frekuensi Lembur (OverTime)</li>
+                <li><i class="fas fa-briefcase"></i> Total Pengalaman Kerja (Total Working Years)</li>
+                <li><i class="fas fa-building"></i> Lama Bekerja di Perusahaan Ini (Years at Company)</li>
+                <li><i class="fas fa-map-marker-alt"></i> Jarak Rumah ke Kantor (Distance from Home)</li>
+                <li><i class="fas fa-smile"></i> Tingkat Kepuasan Kerja (Job Satisfaction)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

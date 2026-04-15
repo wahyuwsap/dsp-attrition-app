@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Prediksi Karyawan - HR Analytics{% endblock %}
+{% block page_title %}Kalkulator Prediksi Risiko Attrition{% endblock %}
+
+{% block content %}
+<div class="grid-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; align-items: stretch;">
+    
+    <div class="card" data-aos="fade-right" data-aos-delay="200" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <div class="card-header" style="margin-bottom: 25px; border-bottom: 1px solid #e9ecef; padding-bottom: 15px;">
+            <h2 style="margin: 0; font-size: 1.5rem; color: #343a40;"><i class="fas fa-edit" style="color: #6c757d; margin-right: 8px;"></i> Form Input Parameter</h2>
+            <p style="margin: 5px 0 0 0; color: #6c757d; font-size: 0.95rem;">Masukkan 7 variabel profil karyawan untuk dianalisis oleh AI.</p>
+        </div>
+        
+        <form method="POST" action="/predict#hasil">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label style="font-weight: bold; font-size: 0.9rem; color: #495057; display: block; margin-bottom: 5px;" for="Age">Umur (Tahun)</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-id-badge" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #adb5bd;"></i>
+                        <input type="number" id="Age" name="Age" class="form-control" placeholder="Contoh: 35" required min="18" max="70" style="width: 100%; padding: 10px 10px 10px 40px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight: bold; font-size: 0.9rem; color: #495057; display: block; margin-bottom: 5px;" for="MonthlyIncome">Gaji Bulanan</label>
+                    <div style="position: relative;">
+                        <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-weight: bold; color: #adb5bd; font-size: 0.9rem;">Rp</span>
+                        <input type="number" id="MonthlyIncome" name="MonthlyIncome" class="form-control" placeholder="5000000" required min="0" style="width: 100%; padding: 10px 10px 10px 40px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight: bold; font-size: 0.9rem; color: #495057; display: block; margin-bottom: 5px;" for="OverTime">Status Lembur</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-business-time" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #adb5bd;"></i>
+                        <select id="OverTime" name="OverTime" class="form-control" style="width: 100%; padding: 10px 10px 10px 40px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; appearance: none; background: white;">
+                            <option value="No">Tidak (No)</option>
+                            <option value="Yes">Sering (Yes)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight: bold; font-size: 0.9rem; color: #495057; display: block; margin-bottom: 5px;" for="TotalWorkingYears">Pengalaman (Thn)</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-briefcase" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #adb5bd;"></i>
+                        <input type="number" id="TotalWorkingYears" name="TotalWorkingYears" class="form-control" placeholder="Contoh: 8" required min="0" style="width: 100%; padding: 10px 10px 10px 40px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight: bold; font-size: 0.9rem; color: #495057; display: block; margin-bottom: 5px;" for="YearsAtCompany">Lama di Sini (Thn)</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-building" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #adb5bd;"></i>
+                        <input type="number" id="YearsAtCompany" name="YearsAtCompany" class="form-control" placeholder="Contoh: 3" required min="0" style="width: 100%; padding: 10px 10px 10px 40px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight: bold; font-size: 0.9rem; color: #495057; display: block; margin-bottom: 5px;" for="DistanceFromHome">Jarak Rumah (KM)</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-map-marker-alt" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #adb5bd;"></i>
+                        <input type="number" id="DistanceFromHome" name="DistanceFromHome" class="form-control" placeholder="Contoh: 10" required min="1" style="width: 100%; padding: 10px 10px 10px 40px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 15px; margin-bottom: 25px;">
+                <label style="font-weight: bold; font-size: 0.9rem; color: #495057; display: block; margin-bottom: 5px;" for="JobSatisfaction">Tingkat Kepuasan Kerja Anda</label>
+                <div style="position: relative;">
+                    <i class="fas fa-smile" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #adb5bd;"></i>
+                    <select id="JobSatisfaction" name="JobSatisfaction" class="form-control" style="width: 100%; padding: 10px 10px 10px 40px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; appearance: none; background: white;">
+                        <option value="1">1 - Sangat Tidak Puas</option>
+                        <option value="2">2 - Tidak Puas</option>
+                        <option value="3" selected>3 - Cukup Puas</option>
+                        <option value="4">4 - Sangat Puas</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 14px; background-color: #0056b3; color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,86,179,0.2);">
+                <i class="fas fa-magic" style="margin-right: 8px;"></i> Jalankan Prediksi AI
+            </button>
+        </form>
+    </div>
+
+    <div id="hasil" class="card" data-aos="fade-left" data-aos-delay="400" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
+        <div class="card-header" style="margin-bottom: 20px; border-bottom: 1px solid #e9ecef; padding-bottom: 15px;">
+            <h2 style="margin: 0; font-size: 1.5rem; color: #343a40;"><i class="fas fa-chart-pie" style="color: #0056b3; margin-right: 8px;"></i> Hasil Analisis AI</h2>
+        </div>
+        
+        <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+            {% if prediction %}
+                {% if "Yes" in prediction %}
+                    <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <div style="width: 90px; height: 90px; background-color: #fee2e2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 0 0 8px #fef2f2; animation: pulseRed 2s infinite;">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 2.5rem; color: #dc3545;"></i>
+                        </div>
+                        <h3 style="margin: 0 0 5px 0; color: #dc3545; font-size: 1.6rem; font-weight: 800;">Risiko Turnover Tinggi</h3>
+                        <p style="margin: 0 0 20px 0; color: #6c757d; font-size: 1rem;">Sistem mendeteksi pola potensi pengunduran diri.</p>
+                        
+                        <div style="background-color: #f8f9fa; border-left: 4px solid #dc3545; padding: 15px; border-radius: 0 8px 8px 0; width: 100%; text-align: left; margin-bottom: 20px;">
+                            <p style="margin: 0; font-size: 1.05rem; font-weight: bold; color: #343a40;">Output Model:</p>
+                            <p style="margin: 5px 0 0 0; color: #dc3545; font-weight: bold;">{{ prediction }}</p>
+                        </div>
+
+                        <div style="width: 100%; text-align: left;">
+                            <h4 style="margin: 0 0 10px 0; color: #495057; font-size: 1rem;"><i class="fas fa-lightbulb" style="color: #ffc107; margin-right: 5px;"></i> Rekomendasi Tindakan HR:</h4>
+                            <ul style="margin: 0; padding-left: 20px; color: #6c757d; line-height: 1.6; font-size: 0.95rem;">
+                                <li>Jadwalkan sesi diskusi (<i>1-on-1</i>) untuk memahami keluhan.</li>
+                                <li>Tinjau ulang beban kerja dan frekuensi lembur.</li>
+                                <li>Evaluasi program kompensasi atau berikan insentif tambahan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                {% else %}
+                    <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <div style="width: 90px; height: 90px; background-color: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 0 0 8px #f0fdf4;">
+                            <i class="fas fa-check-circle" style="font-size: 2.5rem; color: #28a745;"></i>
+                        </div>
+                        <h3 style="margin: 0 0 5px 0; color: #28a745; font-size: 1.6rem; font-weight: 800;">Karyawan Aman (Loyal)</h3>
+                        <p style="margin: 0 0 20px 0; color: #6c757d; font-size: 1rem;">Tidak terdeteksi adanya indikasi pengunduran diri.</p>
+                        
+                        <div style="background-color: #f8f9fa; border-left: 4px solid #28a745; padding: 15px; border-radius: 0 8px 8px 0; width: 100%; text-align: left; margin-bottom: 20px;">
+                            <p style="margin: 0; font-size: 1.05rem; font-weight: bold; color: #343a40;">Output Model:</p>
+                            <p style="margin: 5px 0 0 0; color: #28a745; font-weight: bold;">{{ prediction }}</p>
+                        </div>
+
+                        <div style="width: 100%; text-align: left;">
+                            <h4 style="margin: 0 0 10px 0; color: #495057; font-size: 1rem;"><i class="fas fa-lightbulb" style="color: #ffc107; margin-right: 5px;"></i> Rekomendasi Tindakan HR:</h4>
+                            <ul style="margin: 0; padding-left: 20px; color: #6c757d; line-height: 1.6; font-size: 0.95rem;">
+                                <li>Profil karyawan sejalan dengan karakteristik pekerja loyal.</li>
+                                <li>Pertahankan apresiasi untuk menjaga tingkat kepuasan kerja.</li>
+                                <li>Pertimbangkan karyawan ini untuk program pengembangan karir.</li>
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+            {% else %}
+                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; background: #f8f9fa; padding: 40px 20px; border-radius: 12px; border: 2px dashed #dee2e6;">
+                    <i class="fas fa-robot" style="font-size: 3rem; color: #adb5bd; margin-bottom: 15px;"></i>
+                    <h3 style="margin: 0 0 5px 0; color: #495057; font-size: 1.2rem ;">Sistem Siap Digunakan</h3>
+                    <p style="margin: 0; color: #6c757d; font-size: 0.95rem;">Lengkapi data karyawan di sebelah kiri untuk melihat hasil analisis risiko <i>turnover</i>.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes pulseRed {
+        0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+        70% { box-shadow: 0 0 0 15px rgba(220, 53, 69, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+    }
+</style>
+{% endblock %}
