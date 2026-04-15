@@ -1,20 +1,22 @@
 {% extends "base.html" %}
 
 {% block title %}Dashboard Analitik - HR Analytics{% endblock %}
-{% block page_title %}Dashboard Analitik Attrition{% endblock %}
+{% block page_title %}Dashboard BI Looker Studio{% endblock %}
 
 {% block content %}
-<div class="card">
-    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+<div class="card" data-aos="fade-up" data-aos-duration="800">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: none; padding-bottom: 0; margin-bottom: 20px;">
         <div>
-            <h2><i class="fas fa-chart-bar text-muted"></i> Interaksi Data Studio (Looker)</h2>
-            <p>Gunakan filter dan dimensi yang tersedia untuk mengeksplorasi tren keluarnya karyawan historis.</p>
+            <h2 style="font-size: 20px;"><i class="fas fa-chart-bar"></i> Eksplorasi Data Studio</h2>
+            <p style="margin-top: 5px;">Gunakan kontrol filter yang tersedia di dalam dashboard untuk deep-dive tren demografis.</p>
         </div>
-        <a href="https://datastudio.google.com/embed/reporting/7278adb0-af7a-4731-913a-31cb99b1a746/page/DsCvF" target="_blank" class="btn btn-outline">
+        <a href="https://datastudio.google.com/embed/reporting/7278adb0-af7a-4731-913a-31cb99b1a746/page/DsCvF" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px; box-shadow: var(--shadow-md);">
             <i class="fas fa-external-link-alt"></i> Buka Layar Penuh
         </a>
     </div>
     
-    <iframe class="dashboard-iframe" src="https://datastudio.google.com/embed/reporting/7278adb0-af7a-4731-913a-31cb99b1a746/page/DsCvF" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <div style="padding: 5px; background: var(--bg-color); border-radius: calc(var(--radius) - 2px); border: 1px solid var(--border-color);">
+        <iframe class="dashboard-iframe" src="https://datastudio.google.com/embed/reporting/7278adb0-af7a-4731-913a-31cb99b1a746/page/DsCvF" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
 </div>
 {% endblock %}
